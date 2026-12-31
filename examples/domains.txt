@@ -1,0 +1,12 @@
+# Example domains file for TLS Monitor
+# One domain per line. Comments start with #
+
+# Public test domains
+google.com
+github.com
+cloudflare.com
+
+# You can specify custom ports
+# example.com:8443
+
+# Blank lines and whitespace are ignored

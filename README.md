@@ -1,343 +1,320 @@
-# TLS & Quantum-Safe Readiness Monitor
+# TLS Certificate Expiration Checker
 
-Enterprise-grade CLI tool and API for monitoring SSL/TLS certificates and quantum-safe cryptography readiness.
+Simple Python CLI tool for monitoring SSL/TLS certificate expiration dates.
 
 ## Overview
 
-Monitor your SSL/TLS certificates for expiration, security issues, and quantum-safe readiness across your entire infrastructure.
+This tool connects to domains via SSL/TLS, extracts certificate expiration information, and displays results in a clear, color-coded format. Perfect for DevOps/SRE teams managing certificate lifecycles across multiple domains.
 
-## Business Value
-
-**Problems Solved:**
-- 🚨 Prevent certificate expiration outages (avg cost: $5M/hour)
-- 🔐 Identify weak cryptography before breaches
-- 🔮 Prepare for post-quantum cryptography transition (NIST deadline: 2030-2035)
-- 📊 Compliance reporting (SOC 2, PCI-DSS, HIPAA)
-- 👁️ Single pane of glass for TLS security posture
-
-**ROI:**
-- Prevent 1 cert expiration outage = Project pays for itself 100x
-- Automated monitoring vs manual checks = 95% time savings
-- Early quantum threat detection = Competitive advantage
+**POC Scope**: This is a proof-of-concept implementation focused on basic certificate expiration checking. Advanced features (security analysis, quantum-safe readiness) are planned for future phases.
 
 ## Features
 
-### Phase 1: SSL Certificate Monitoring ✅
-- [x] Certificate expiration checking
-- [x] Multi-domain monitoring
-- [x] CLI int- [x] CLI int- [x] CLI int- [x] CLIConfigurable al- [x] CLI int- [x]# Phase 2: Security Analysis 🔄
-- [ ] Certificate chain validation
-- [ ] Weak cipher suite detection
-- [ ] TLS version verification (TLS 1.2 mini- [ ] TLS version verification (TLS 1.2 mini- [ ] TLS version verification (TLS 1.2 mini- [ ] TLS version verification (TLS## Phas- 3: Quantum-Safe Readiness 🚀
-- [ ] P- [ ] P- [ ] P- [ ] P- [ ] P- [ ] P- [ ] P- ection
-- [ ] Hybrid mode support check (classical + PQC)
-- [ ] NIST PQC standard compliance (ML-KEM, ML-DSA, SLH-DSA)
-- [ ] Cryptographic agility assessment
-- [ ] Quantum threat timeline estimation
-- [ ] Migration readiness score
+✅ **Current (POC)**:
+- Check certificate expiration for 1-5 domains
+- Color-coded output (green/yellow/red based on days remaining)
+- Support for single domain, multiple domains, or file-based input
+- Custom port support (default: 443)
+- Configurable connection timeout
+- Exit codes for scripting/automation
+- Accept self-signed and expired certificates for analysis
 
-### Phase 4: Enterprise Features �### Ph[ ] REST API server
-- [ ] Scheduled monitoring (cron)
-- [ ] Webhook/Slack/Email alerts
-- [ ] Dashboard (web UI)
-- [ ] Multi-tenant support
-- [ ] Historical trending
-- [ ] Compliance repo- [ ] Compick Start
+🚧 **Future Phases**:
+- JSON/CSV export formats
+- Security analysis (cipher suites, TLS versions, certificate chain validation)
+- Quantum-safe cryptography readiness assessment
+- Alert integrations (Slack, email, webhooks)
+- Scheduled monitoring / daemon mode
+- Web dashboard
+
+## Installation
+
+### Requirements
+- Python 3.8 or higher
+- No external runtime dependencies (uses Python standard library)
+
+### Install with Poetry (recommended)
 
 ```bash
-# Install
-npm install -g tls-quantum-monitor
+# Clone the repository
+git clone <repository-url>
+cd tls-monitor
 
-# Check single domain
-tls-monitor check example.cotls-monitor check example.cotls-monitor check example.cotls-monitor check example.cotls-monitor c configuration filtls-monitor check example.cotlomains.json
+# Install with Poetry
+poetry install
 
-# Continuous monitoring
-tltltltltltltltltltltltltltltltltltltltltltltltltltltltltltltltltltltltltltls-monitor report --format pdf --output security-report.pdf
+# Run the tool
+poetry run tls-monitor example.com
 ```
 
-## Certificate Checks
+### Install with pip
 
-### Basic Information
-- 📅 **Expiration Date** - Days until expiry
-- 🏢 **Issuer** - Certificate Authority
-- 🔑 **Key Size** - RSA 2048/4096, ECDSA - 🔑 **Key Size** - RSA 2048/4096, ECDSA - �(SANs)** - All covered domains
-- 🔗 **Certificate Chain** - Complete chain validation
+```bash
+# Install in development mode
+pip install -e .
 
-### Security Analysis
-- 🔐 **TLS Ver- 🔐 **TLS Ver- 🔐 **TLS Ver- 🔐 **Tded)
-- 🛡️ **Cipher Suites** - Strong ciphers only (no RC4, 3DES, MD5)
-- ⏰ **Valid Time Range** - Not expired, not future-dated
-- 🚫 **Revocation Status** - Not revoked (OCSP stapling preferred)
-- 📜 **Certificate Transparency** - CT log presence
-- 🎯 **Hostname Matching** - Correct SANs for domain
-
-### Quantum-Safe Readiness
-- 🔮 **PQC Algorithm Detection** - ML-KEM-768, ML-DSA-65, SLH-DSA-128
-- 🔄 **Hybrid Mode** - Classical + PQC dual support
-- 📊 **Migration Score*- 📊 **Migration Score*- 📊 **Migration Score*- 📊 **Migration Score*- 📊 until vulnerable
-- 📋 **NIST Compliance** - FIPS 203/204/205 compliance
-
-## Output Formats
-
-### CLI Output (Default)
-```
-✓ example.com - Valid (expires in 87 days)
-  Certificate: Let's Enc  Certificate: Let's Enc  Certificate: Let's Enc  Certificate: Let's Enc  Certificate: Let's Enc  Certificate: Letm - Expires Soon (12 days)
-  Certificate: DigiCert
-  TLS: 1.2 (Acceptable)
-  Key: RSA 2048 (Weak - upgrade to 4096 or ECDSA)
-  Quantum-Safe: No (Score: 0/100) ⚠️
-
-✗ old.example.com - EXPIRED (5 days ago)
-  Certificate: Comodo
-  TLS: 1.1 (INSECURE - upgrade required)
-  Key: RSA 1024 (CRITICALLY WEAK)
-  Quantum-Safe: No (Score: 0/100) ⚠️
+# Run the tool
+tls-monitor example.com
 ```
 
-### JSON Output
-```json
-{
-  "scan_time": "2024-01-15T10:30:00Z",
-  "domains": [
-    {
-      "domain": "example.com",
-      "status": "valid",
-      "certificate": {
-        "subject": "CN=example.com",
-        "issuer": "Let's Encrypt R3",
-        "valid_from": "2023-10-15T00:00:00Z",
-        "valid_to": "2024-04-15T23:59:59Z",
-        "days_remaining": 87,
-        "serial": "03:ab:cd...",
-        "key_type": "ECDSA",
-        "key_size": 256,
-        "san": ["example.com", "www.example.com"]
-      },
-      "tls": {
-        "version": "1.3",
-        "ciphers": ["TLS_AES_128_GCM_SHA256"],
-        "supports_tls13": true,
-        "perfect_forward_secrecy": true
-      },
-      "security": {
-        "chain_valid": true        "chain_valid":alse,
-        "ct_logged": true,
-        "weak_ciphe        "weak_ciphe        "weak_y_score": 0
-      },
-      "quantum_safe": {
-        "pqc_enabled": false,        "pqc_enabled":: false,
-        "algorithms": [],
-        "readiness_score": 0,
-        "time_to_threat_years": 8,
-        "recommendation":        "recommendation":    g"
-      }
-    }
-  ],
-  "summary": {
-    "total": 10,
-    "valid": 7,
-    "expiring_soon": 2,
-    "expired": 1,
-    "quantum_ready": 0,
-    "critical_issues": 1
-  }
-}
+### Run as Python module (no installation)
+
+```bash
+# From the project root
+python -m src.tls_monitor example.com
 ```
 
-## Configuration File
+## Usage
 
-`domains.json`:
-```json
-{
-  "domains  "domains  "domains  "dme": "example.com",
-      "port": 443,
-      "alerts": {
-        "expiry_warning_days": 30,
-        "expiry_critical_days": 7
-      }
-    },
-    {
-      "hostname": "api.example.com",
-      "port": 8443,
-      "custom_ca": "/path/to/ca.pem"
-    }
-  ],
-  "notifications": {
-    "email": ["security@example.com"],
-    "slack_webhook": "https://hooks.slack.com/...",
-    "pagerduty_key":     "pagerduty_key":     "pagerduty_key"led": true,
-    "nist_compliance_check": true,
-    "migration_deadline": "2030-12-31"
-  }
-}
+### Check a Single Domain
+
+```bash
+tls-monitor example.com
 ```
 
-## Quantum-Safe Cryptography Context
-
-### ### ### ### ### ### ### ### ### ### ### ### ##will break current RSA/ECDSA encryption
-**Timeline:** Practical quantum attacks estimated 2030-2035
-**Risk:** "Harvest now, decrypt later" - attackers collecting encrypted data today
-
-**NIST Post-Quantum Standards (2024):**
-- **FIPS 203** - ML-KEM (Module-Lattice-Based Key Encapsulation)
-- **FIPS 204** - ML-DSA (Module-Lattice-Based Digital Signatures)
-- **FIPS 205** - SLH-DSA (Stateless Hash-Based Signatures)
-
-**Migration Strategy:**
-1. **Phase 1 (2024-2026):** Inventory & assess cryptographic assets
-2. **Phase 2 (2027-2029):** Deploy hybrid classical+PQC solutions
-3. **Phase 3 (2030+):** Transition to PQC-only where possible
-
-### What This Tool Checks
-
-- ✅ Detects PQC algorithms in use
-- ✅ Validates NIST compliance
-- ✅ Checks hybrid mode support
-- ✅ Assesses migration readiness
-- ✅ Estimates time to vulnerability
-- ✅ Provides- ✅ Provides- ✅ Provides- ✅lert Thresholds
-
-| Days Remaining | Status | Alert Level |
-|----------------|--------|----|----------------|--------|----|----------------|--------|----|----------------|--| 7-14 | 🚨 Urgent | Critical |
-| < 7 | 💥 Imminent | Emergency |
-| 0 (expired) | ❌ Expired | Outage |
-
-## Compliance Mapping
-
-| Standard | Requirement | Check |
-|----------|-------------|-------|
-| **SOC 2** | Monitor certificate expiry | ✅ Expiration tracking |
-| **PCI-DSS** | Strong cryptography | ✅ Cipher suite analysis |
-| **HIPAA** | Encryption in transit | ✅ TLS version check |
-| **NIST 800-53** | Cryptographic protection | ✅ Algorithm validation |
-||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||l |
-
-## Tech Stack
-
-**Core:**
-- Node.js 18+ (ES modules)
-- Commander.js (CLI framework)
-- Native `tls` module (certificate inspection)
-
-**Libraries:**
-- `node-forge` - Certificate parsing & validation
-- `chalk` - Terminal colors
-- `table` - ASCII table formatting
-- `axios` - HTTP/HTTPS requests
-- `cron` - Scheduled monitoring
-
-**Testing:**
-- Jest (unit tests)
-- Supertest (- Supertest (- Supertest (- Supertest (- Supertest (- Supertest (- Supertest (- Supertest (- Supertest (- Supertest (- Supertest (- Suact (dashboard UI)
-- Prometheus (metrics export)
-- Prometheus (metrics export)
-pertestitop/
-├── bin/
-│   └── cli.js                 # CLI entry point
-├── src/
-│   ├── core/
-│   │   ├── scanner.js         # TLS connection & cert fetching
-│   │   ├── analyzer.js        #│   │   ├── analyzer.js        #│   │  .js       # Security validation
-│   │   └── quantum.js         # Quantum-│   │   └── quantum.js         # Qua��   ├── console.js         # CLI output
-│   │   ├── json│            # JSON export
-│   │   ├── csv.js             # CSV export
-│   │  │   │  │   │  │   │  │reports
-│   ├── alerts/
-│   │   ├── email.js           # Email notifications
-│   │   ├── slack.js           # Slack webhooks
-│   │   └── webhook.js         # Generic webhooks
-│   ├── api/                   # REST API (Phase 4)
-│   └── daemon.js              # Background monitoring
-├── tests/
-├── config/
-│   └── example.json           # Example config
-├── docs/
-│   ├── QUANTUM-READINESS.md   # PQC guide
-│   ��── API.md       │   ��── API.md       │   ��─�ckage.json
-└── README.md
+Output:
 ```
+✓ example.com:443 - VALID
+  Issuer: CN=Let's Encrypt Authority X3, O=Let's Encrypt, C=US
+  Expires: 2024-12-31 23:59:59 UTC
+  Days Remaining: 90 days
+```
+
+### Check Multiple Domains
+
+```bash
+tls-monitor example.com google.com github.com
+```
+
+Output:
+```
+✓ example.com:443 - VALID
+  Issuer: CN=Example CA
+  Expires: 2024-12-31 23:59:59 UTC
+  Days Remaining: 100 days
+
+✓ google.com:443 - VALID
+  Issuer: CN=GTS CA 1C3
+  Expires: 2024-11-15 10:30:00 UTC
+  Days Remaining: 65 days
+
+⚠ github.com:443 - EXPIRING SOON
+  Issuer: CN=DigiCert TLS Hybrid ECC SHA384 2020 CA1
+  Expires: 2024-10-20 12:00:00 UTC
+  Days Remaining: 25 days
+
+Summary:
+  Total domains checked: 3
+  ✓ Valid (>30 days): 2
+  ⚠ Expiring soon (7-30 days): 1
+```
+
+### Check Domains from File
+
+Create a file `domains.txt`:
+```
+example.com
+google.com
+github.com
+# Comments are supported
+```
+
+Run:
+```bash
+tls-monitor --file domains.txt
+```
+
+### Custom Port
+
+```bash
+# Single domain with custom port
+tls-monitor example.com:8443
+
+# Or use the --port flag for all domains
+tls-monitor --port 8443 example.com google.com
+```
+
+### Configure Timeout
+
+```bash
+# Set 5-second timeout (default is 10 seconds)
+tls-monitor --timeout 5 example.com
+```
+
+### Suppress Summary
+
+```bash
+# Don't show summary for multiple domains
+tls-monitor --no-summary example.com google.com github.com
+```
+
+## Command-Line Options
+
+```
+usage: tls-monitor [-h] [-f FILE] [-p PORT] [-t SECONDS] [--no-summary] [--version] [domains ...]
+
+Check SSL/TLS certificate expiration dates
+
+positional arguments:
+  domains               Domain name(s) to check (supports port override: example.com:8443)
+
+options:
+  -h, --help            show this help message and exit
+  -f FILE, --file FILE  Read domains from file (one per line)
+  -p PORT, --port PORT  Default port number (default: 443)
+  -t SECONDS, --timeout SECONDS
+                        Connection timeout in seconds (default: 10)
+  --no-summary          Suppress summary output for multiple domains
+  --version             show program's version number and exit
+```
+
+## Exit Codes
+
+The tool uses exit codes to signal status for scripting and automation:
+
+- **0**: All certificates valid (> 30 days remaining)
+- **1**: One or more certificates expiring soon (≤ 30 days) or expired
+- **2**: Connection errors occurred (DNS failure, timeout, SSL errors)
+
+Example script usage:
+```bash
+#!/bin/bash
+tls-monitor example.com
+EXIT_CODE=$?
+
+if [ $EXIT_CODE -eq 0 ]; then
+    echo "All certificates valid"
+elif [ $EXIT_CODE -eq 1 ]; then
+    echo "Certificate expiring soon - action required!"
+    # Send alert, create ticket, etc.
+elif [ $EXIT_CODE -eq 2 ]; then
+    echo "Connection errors - check network/DNS"
+fi
+```
+
+## Output Color Coding
+
+The tool uses color-coded output to quickly identify certificate status:
+
+- 🟢 **Green (✓ VALID)**: Certificate valid, > 30 days remaining
+- 🟡 **Yellow (⚠ EXPIRING SOON)**: Certificate expires in 7-30 days
+- 🔴 **Red (⚠ CRITICAL)**: Certificate expires in < 7 days
+- 🔴 **Red (✗ EXPIRED)**: Certificate has already expired
+- ⚪ **Gray (✗ ERROR)**: Connection or scan error
 
 ## Development
 
+### Running Tests
+
 ```bash
-# Install dependencies
-npm install
+# Run all tests with coverage
+poetry run pytest
 
-# Run locally
-npm link
-tls-monitor check example.com
+# Run specific test file
+poetry run pytest tests/test_scanner.py
 
-# Run tests
-npm test
+# Run with verbose output
+poetry run pytest -v
 
-# Lint
-npm run lint
-
-# Build (if TypeScript)
-npm run build
+# Run without coverage report
+poetry run pytest --no-cov
 ```
+
+### Project Structure
+
+```
+tls-monitor/
+├── src/
+│   └── tls_monitor/
+│       ├── __init__.py      # Package initialization
+│       ├── __main__.py      # Entry point for python -m
+│       ├── scanner.py       # Certificate fetching logic
+│       ├── formatter.py     # Output formatting
+│       └── cli.py           # Command-line interface
+├── tests/
+│   ├── test_scanner.py      # Scanner unit tests
+│   ├── test_formatter.py    # Formatter unit tests
+│   └── test_cli.py          # CLI integration tests
+├── examples/
+│   └── domains.txt          # Example domain list
+├── pyproject.toml           # Poetry configuration
+├── pytest.ini               # Test configuration
+└── README.md                # This file
+```
+
+## Troubleshooting
+
+### "Connection timed out"
+- Increase timeout: `tls-monitor --timeout 30 example.com`
+- Check network connectivity
+- Verify domain is accessible
+
+### "DNS resolution failed"
+- Verify domain name is correct
+- Check DNS configuration
+- Try with IP address if applicable
+
+### "Connection refused"
+- Verify the port is correct (default: 443)
+- Check if the service is running
+- Verify firewall rules
+
+### "SSL handshake failed"
+- Domain may not support TLS/SSL on this port
+- TLS version mismatch (tool uses Python's default SSL context)
+- Certificate chain issues (tool accepts self-signed certs)
 
 ## Roadmap
 
-### v1.0 - SSL Monitoring Core
-- ✅ Certificate expiration checking
-- ✅ Multi-domain support
-- ✅ Basic se- ✅ Basic se- ✅ Basic se- ✅ Basic se- ✅ SV export
+This POC demonstrates core certificate expiration checking. Future development is planned in phases:
 
-### v1.1 - Enhanced Security
-- 🔄 TLS version enforcement
-- 🔄 Cipher suite analysis
-- 🔄 Certificate chain validation
-- 🔄 Revocation checking
+### Phase 1: Enhanced Monitoring (Post-POC)
+- Multi-domain configuration file support
+- JSON/CSV export formats
+- Configurable alert thresholds
+- Email/webhook alert integrations
 
-### v2.0 - Quantum-Safe Readiness
-- 🚀 PQC algorithm detection
-- 🚀 NIST compliance checking
-- 🚀 Readiness scoring
-- 🚀 Migration recommendations
+### Phase 2: Security Analysis
+- Cipher suite analysis
+- TLS version validation
+- Certificate chain verification
+- Weak key detection
 
-### v2### v2### v2### v2### v2### v2### v2### 
-- 📊 Web dashboard
-- 📊 Historical - 📊 HistoricaAdvanced alerting
+### Phase 3: Quantum-Safe Readiness
+- Post-quantum cryptography algorithm detection
+- Quantum-safe readiness scoring
+- NIST PQC compliance checking
+- Migration planning tools
 
-### v3.0 - Full Platform
-- 🏢 Multi-tenant
-- 🏢 SSO integration
-- 🏢 Compliance reports
-- 🏢 Integration marketplace
+### Phase 4: Enterprise Features
+- REST API server
+- Web dashboard
+- Historical trend analysis
+- Compliance reporting (SOC 2, PCI-DSS)
+- Multi-tenant support
 
-## Use Cases
+## Technical Notes
 
-### DevOps Teams
-- Monitor staging/production certificates
-- Prevent expiration outages
-- Automate cert rotation verification
+### Certificate Validation
+The tool intentionally sets `CERT_NONE` for SSL verification to allow checking:
+- Self-signed certificates
+- Expired certificates
+- Certificates with invalid chains
 
-### Security Teams
-- Security posture assessment
-- Vulnerability identification
-- Quantum threat preparation
+This is appropriate for a monitoring tool where the goal is to **report** certificate status, not to **validate** trust.
 
-### Compliance Officers
-- SOC 2 / PCI-DSS evidence
-- Audit trail generation
-- Risk reporting
+### Quantum-Safe Readiness (Future)
+Phase 3 will implement quantum-safe cryptography assessment based on NIST Post-Quantum Cryptography (PQC) standards:
+- Detection of quantum-vulnerable algorithms (RSA, ECC with insufficient key sizes)
+- Identification of quantum-safe algorithms (CRYSTALS-Kyber, CRYSTALS-Dilithium, SPHINCS+)
+- Scoring framework aligned with NIST PQC migration timeline (2030-2035)
 
-### CTOs / CISOs
-- Exec- Exe dashboards
-- Quantum readiness status
-- Strategic planning insights
+The POC architecture supports future extension to quantum-safe analysis without requiring major refactoring.
 
 ## Contributing
 
-See [CONSee [CONSee [CCONTRIBUTING.md)
+This is a proof-of-concept for internal use. For feature requests or bug reports, contact the DevOps team.
 
 ## License
 
-MIT
-
-## References
-
-- [NIST Post-Quantum Cryptography](https://csrc.nist.gov/proj- [NIST Poquantum-cryptograp- [NIST Post-Quantum Cryptrtificat- [NISTps://tools.ietf.org/html- [NIST Post-Qua 8446 - TLS 1.3](https://tools.ietf.org/html/rfc8446)
-- [OWASP Transport Layer Protection](https://cheatsheetseries.owasp.- [OWASP Trants/Transport_Layer_Protection_Cheat_Sheet.html)
+Internal use only - proprietary.
