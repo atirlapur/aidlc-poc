@@ -1,0 +1,15 @@
+# Node.js dependencies
+node_modules/
+
+# TypeScript build output
+dist/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
