@@ -1,0 +1,21 @@
+[tool.poetry]
+name = "tls-monitor"
+version = "0.1.0"
+description = "SSL/TLS certificate expiration checker CLI tool"
+authors = ["DevOps Team"]
+readme = "README.md"
+packages = [{include = "tls_monitor", from = "src"}]
+
+[tool.poetry.dependencies]
+python = "^3.8"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^7.4.0"
+pytest-cov = "^4.1.0"
+
+[tool.poetry.scripts]
+tls-monitor = "tls_monitor.cli:main"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
